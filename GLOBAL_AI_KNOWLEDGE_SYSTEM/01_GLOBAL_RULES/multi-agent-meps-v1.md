@@ -1,3 +1,8 @@
+---
+trigger: always_on
+description: Quy chuẩn điều phối đa tác tử cấp hệ thống (1 AI Lead + 1 Dedicated Planner + 1..50 Sub-Agents) theo chuẩn MEPS v1.0 và QA Gate.
+---
+
 # Quy Chuẩn Điều Phối Đa Tác Tử (`1 AI Lead + 1 Dedicated Planner + 1..50 Sub-Agents` & `MEPS v1.0`)
 
 > **Nguồn tổng hợp:** `C:\Users\Admin\.gemini\config\rules\multi-agent-orchestrator.md`  

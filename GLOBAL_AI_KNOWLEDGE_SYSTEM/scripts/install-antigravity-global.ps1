@@ -1,20 +1,24 @@
 <#
 .SYNOPSIS
-    Install Global Rules and Global Skills from GLOBAL_AI_KNOWLEDGE_SYSTEM into Antigravity Global config.
+    Install Global Rules, Global Skills (including 5 gads-* skills + gadskit.py), and optional GEMINI.md into Antigravity Global config.
 .DESCRIPTION
     Windows PowerShell 5.1 compatible installer.
     - Installs 01_GLOBAL_RULES\*.md (excluding README.md) to ~\.gemini\config\rules\
     - Installs 02_GLOBAL_SKILLS\kiem-thu-toan-dien and squad-7-agent to ~\.gemini\config\skills\
+    - Installs all 5 Google Ads skills (gads-keyword-research, gads-campaign-builder, gads-account-audit,
+      gads-guardian-script, gads-14day-optimizer) and gads-suite tools/templates to ~\.gemini\config\skills\
+    - Optional -IncludeBaoCaoCamp2h also installs 06_PROJECT_SPECIFIC\adamshistory-us\bao-cao-camp-2h
     - Automatically runs backup-antigravity-global.ps1 BEFORE writing any files
     - Defaults to safe -DryRun mode unless -Apply or -DryRun:$false is explicitly passed
-    - NEVER overwrites GEMINI.md unless -IncludeGeminiMd is explicitly passed
-    - NEVER installs 06_PROJECT_SPECIFIC into Global
+    - NEVER overwrites GEMINI.md unless -IncludeGeminiMd is explicitly passed (uses templates\GEMINI.md < 24KB)
 .EXAMPLE
     .\install-antigravity-global.ps1
 .EXAMPLE
     .\install-antigravity-global.ps1 -Apply
 .EXAMPLE
-    .\install-antigravity-global.ps1 -DryRun:$false -IncludeGeminiMd -GeminiMdSource "path\to\GEMINI.md"
+    .\install-antigravity-global.ps1 -Apply -IncludeGeminiMd
+.EXAMPLE
+    .\install-antigravity-global.ps1 -Apply -IncludeGeminiMd -IncludeBaoCaoCamp2h
 #>
 [CmdletBinding()]
 param(
@@ -32,6 +36,9 @@ param(
 
     [Parameter()]
     [string]$GeminiMdSource,
+
+    [Parameter()]
+    [switch]$IncludeBaoCaoCamp2h,
 
     [Parameter()]
     [switch]$Apply,
@@ -81,9 +88,18 @@ $backupScript = Join-Path $scriptDir 'backup-antigravity-global.ps1'
 
 $rulesSourceDir = Join-Path $systemRoot '01_GLOBAL_RULES'
 $skillsSourceDir = Join-Path $systemRoot '02_GLOBAL_SKILLS'
+$gadsSuiteSourceDir = Join-Path $skillsSourceDir 'gads-suite'
 $targetRulesDir = Join-Path $TargetRoot 'rules'
 $targetSkillsDir = Join-Path $TargetRoot 'skills'
+
 $globalSkillNames = @('kiem-thu-toan-dien', 'squad-7-agent')
+$gadsSkillNames = @(
+    'gads-keyword-research',
+    'gads-campaign-builder',
+    'gads-account-audit',
+    'gads-guardian-script',
+    'gads-14day-optimizer'
+)
 
 if (-not (Test-Path -LiteralPath $backupScript)) {
     Write-Error ("Backup script not found: {0}" -f $backupScript)
@@ -97,13 +113,17 @@ if (-not (Test-Path -LiteralPath $skillsSourceDir)) {
     Write-Error ("Skills source directory not found: {0}" -f $skillsSourceDir)
     exit 1
 }
+if (-not (Test-Path -LiteralPath $gadsSuiteSourceDir)) {
+    Write-Error ("Google Ads suite source directory not found: {0}" -f $gadsSuiteSourceDir)
+    exit 1
+}
 
 Write-Host "=== Antigravity Global Installer ==="
 Write-Host ("SystemRoot  : {0}" -f $systemRoot)
 Write-Host ("GeminiRoot  : {0}" -f $GeminiRoot)
 Write-Host ("TargetRoot  : {0}" -f $TargetRoot)
 Write-Host ("Mode        : {0}" -f $(if ($isDryRun) { 'DRY-RUN (safe default, no changes written)' } else { 'APPLY (live write after backup)' }))
-Write-Host "[INFO] 06_PROJECT_SPECIFIC is strictly excluded from Global installation."
+Write-Host "[INFO] 06_PROJECT_SPECIFIC is excluded from Global unless -IncludeBaoCaoCamp2h is explicitly passed."
 
 # Step 1: Mandatory pre-install backup
 Write-Host "`n--- Step 1: Pre-install Backup ---"
@@ -131,8 +151,8 @@ foreach ($ruleFile in $ruleFiles) {
     }
 }
 
-# Step 3: Install Global Skills
-Write-Host "`n--- Step 3: Install 02_GLOBAL_SKILLS -> $targetSkillsDir ---"
+# Step 3: Install Global Skills & Google Ads Suite
+Write-Host "`n--- Step 3: Install 02_GLOBAL_SKILLS & gads-suite -> $targetSkillsDir ---"
 if (-not $isDryRun -and -not (Test-Path -LiteralPath $targetSkillsDir)) {
     [void](New-Item -ItemType Directory -Path $targetSkillsDir -Force)
 }
@@ -157,19 +177,66 @@ foreach ($skillName in $globalSkillNames) {
     }
 }
 
-# Step 4: GEMINI.md protection guard
+foreach ($gadsName in $gadsSkillNames) {
+    $srcGads = Join-Path $gadsSuiteSourceDir $gadsName
+    $dstGads = Join-Path $targetSkillsDir $gadsName
+
+    if (-not (Test-Path -LiteralPath $srcGads)) {
+        Write-Error ("Required Google Ads Skill missing in package: {0}" -f $srcGads)
+        exit 1
+    }
+
+    if ($isDryRun) {
+        Write-Host ("[DRY-RUN] Would install gads skill: {0} -> {1}" -f $srcGads, $dstGads)
+    } else {
+        if (Test-Path -LiteralPath $dstGads) {
+            Remove-Item -LiteralPath $dstGads -Recurse -Force
+        }
+        Copy-DirectoryContent -SourceDir $srcGads -DestinationDir $dstGads
+        Write-Host ("[OK] Installed gads skill: {0}" -f $dstGads)
+    }
+}
+
+$dstGadsSuiteSupport = Join-Path $targetSkillsDir 'gads-suite'
+if ($isDryRun) {
+    Write-Host ("[DRY-RUN] Would install gads-suite tools & templates: {0} -> {1}" -f $gadsSuiteSourceDir, $dstGadsSuiteSupport)
+} else {
+    if (Test-Path -LiteralPath $dstGadsSuiteSupport) {
+        Remove-Item -LiteralPath $dstGadsSuiteSupport -Recurse -Force
+    }
+    Copy-DirectoryContent -SourceDir $gadsSuiteSourceDir -DestinationDir $dstGadsSuiteSupport
+    Write-Host ("[OK] Installed gads-suite (tools/gadskit.py + products/_template): {0}" -f $dstGadsSuiteSupport)
+}
+
+if ($IncludeBaoCaoCamp2h) {
+    $srcBaoCao = Join-Path (Join-Path (Join-Path $systemRoot '06_PROJECT_SPECIFIC') 'adamshistory-us') 'bao-cao-camp-2h'
+    $dstBaoCao = Join-Path $targetSkillsDir 'bao-cao-camp-2h'
+    if (Test-Path -LiteralPath $srcBaoCao) {
+        if ($isDryRun) {
+            Write-Host ("[DRY-RUN] Would install optional skill bao-cao-camp-2h: {0} -> {1}" -f $srcBaoCao, $dstBaoCao)
+        } else {
+            if (Test-Path -LiteralPath $dstBaoCao) {
+                Remove-Item -LiteralPath $dstBaoCao -Recurse -Force
+            }
+            Copy-DirectoryContent -SourceDir $srcBaoCao -DestinationDir $dstBaoCao
+            Write-Host ("[OK] Installed optional skill: {0}" -f $dstBaoCao)
+        }
+    }
+}
+
+# Step 4: GEMINI.md protection guard & template install
 Write-Host "`n--- Step 4: GEMINI.md Guard ---"
 if (-not $IncludeGeminiMd) {
-    Write-Host "[SKIP] GEMINI.md preserved untouched (pass -IncludeGeminiMd only if you explicitly want to manage GEMINI.md)."
+    Write-Host "[SKIP] GEMINI.md preserved untouched (pass -IncludeGeminiMd to install templates\GEMINI.md)."
 } else {
     $candidateSource = $GeminiMdSource
     if ([string]::IsNullOrWhiteSpace($candidateSource)) {
-        $pkgTemplate1 = Join-Path $rulesSourceDir 'GEMINI.md'
         $pkgTemplate2 = Join-Path (Join-Path $systemRoot 'templates') 'GEMINI.md'
-        if (Test-Path -LiteralPath $pkgTemplate1) {
-            $candidateSource = $pkgTemplate1
-        } elseif (Test-Path -LiteralPath $pkgTemplate2) {
+        $pkgTemplate1 = Join-Path $rulesSourceDir 'GEMINI.md'
+        if (Test-Path -LiteralPath $pkgTemplate2) {
             $candidateSource = $pkgTemplate2
+        } elseif (Test-Path -LiteralPath $pkgTemplate1) {
+            $candidateSource = $pkgTemplate1
         }
     }
 
@@ -177,8 +244,8 @@ if (-not $IncludeGeminiMd) {
         Write-Host "[WARN] -IncludeGeminiMd was passed, but no GEMINI.md template exists in package and no valid -GeminiMdSource was supplied. Existing GEMINI.md preserved."
     } else {
         $sizeBytes = (Get-Item -LiteralPath $candidateSource).Length
-        if ($sizeBytes -ge 24576) {
-            Write-Error ("Refusing to install GEMINI.md because size ({0} bytes) exceeds 24KB (24,576 bytes) budget." -f $sizeBytes)
+        if ($sizeBytes -ge 24000) {
+            Write-Error ("Refusing to install GEMINI.md because size ({0} bytes) exceeds 24,000 bytes budget." -f $sizeBytes)
             exit 1
         }
         $dstGeminiRoot = Join-Path $GeminiRoot 'GEMINI.md'
@@ -196,6 +263,6 @@ if (-not $IncludeGeminiMd) {
 if ($isDryRun) {
     Write-Host "`n[DRY-RUN COMPLETE] No files were modified. Run with -Apply (or -DryRun:`$false) to apply changes."
 } else {
-    Write-Host "`n[INSTALL COMPLETE] Global Rules and Skills installed safely after backup."
+    Write-Host "`n[INSTALL COMPLETE] Global Rules, Global Skills, and Google Ads Suite installed safely after backup."
 }
 exit 0

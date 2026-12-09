@@ -1,13 +1,13 @@
 <#
 .SYNOPSIS
-    Verify structure, MANIFEST.json, SKILL.md frontmatter, Python syntax, PowerShell 5.1 syntax, and secrets.
+    Verify structure, MANIFEST.json, always_on rules, SKILL.md frontmatter, Python syntax, PowerShell 5.1 syntax, GEMINI.md template size, and secrets.
 .DESCRIPTION
     Windows PowerShell 5.1 compatible verification suite for GLOBAL_AI_KNOWLEDGE_SYSTEM.
     Checks:
-      1. Required directories and core files exist
+      1. Required directories and core files exist (including templates\GEMINI.md and gads-suite)
       2. MANIFEST.json is valid JSON and all declared files exist
-      3. All SKILL.md files contain valid YAML frontmatter with name: and description:
-      4. do_bo_test.py compiles cleanly with Python py_compile (compiled into TEMP)
+      3. All 01_GLOBAL_RULES\*.md have trigger: always_on and all SKILL.md files have name: and description:
+      4. Python py_compile check on do_bo_test.py and gads-suite\tools\gadskit.py
       5. All .ps1 files parse cleanly via [System.Management.Automation.Language.Parser]::ParseFile
       6. secret-scan.ps1 returns exit code 0
 .EXAMPLE
@@ -43,10 +43,10 @@ Write-Host ("Mode       : {0}" -f $(if ($DryRun) { 'DRY-RUN' } else { 'FULL VERI
 
 if ($DryRun) {
     Write-Host "[DRY-RUN] Would run the following checks:"
-    Write-Host "  1. Directory structure and required files check"
+    Write-Host "  1. Directory structure, gads-suite, and templates\GEMINI.md (< 24,000 bytes) check"
     Write-Host "  2. MANIFEST.json JSON parse & declared file path existence check"
-    Write-Host "  3. SKILL.md YAML frontmatter (name:, description:) check"
-    Write-Host "  4. Python py_compile check on 02_GLOBAL_SKILLS\kiem-thu-toan-dien\scripts\do_bo_test.py"
+    Write-Host "  3. 01_GLOBAL_RULES (trigger: always_on) and SKILL.md (name:, description:) frontmatter check"
+    Write-Host "  4. Python py_compile check on do_bo_test.py and gads-suite\tools\gadskit.py"
     Write-Host "  5. PowerShell 5.1 AST parse check on all *.ps1 files"
     Write-Host "  6. Secret scan via secret-scan.ps1"
     exit 0
@@ -55,7 +55,9 @@ if ($DryRun) {
 $failures = @()
 
 # 1. Directory & core file structure check
-Write-Host "`n[1/6] Checking directory structure and required files..."
+Write-Host "`n[1/6] Checking directory structure, gads-suite, and templates\GEMINI.md..."
+$templateGeminiPath = Join-Path (Join-Path $resolvedSystem 'templates') 'GEMINI.md'
+$gadsSuitePath = Join-Path (Join-Path $resolvedSystem '02_GLOBAL_SKILLS') 'gads-suite'
 $requiredPaths = @(
     (Join-Path $resolvedRepo '.gitignore'),
     (Join-Path $resolvedRepo 'README.md'),
@@ -64,10 +66,14 @@ $requiredPaths = @(
     (Join-Path $resolvedSystem 'SOURCE_INVENTORY.md'),
     (Join-Path $resolvedSystem '01_GLOBAL_RULES'),
     (Join-Path $resolvedSystem '02_GLOBAL_SKILLS'),
+    $gadsSuitePath,
+    (Join-Path $gadsSuitePath 'tools\gadskit.py'),
+    (Join-Path $gadsSuitePath 'products\_template\product.json'),
     (Join-Path $resolvedSystem '03_WORKFLOWS_SOP'),
     (Join-Path $resolvedSystem '04_KNOWLEDGE_BASE'),
     (Join-Path $resolvedSystem '05_USER_PREFERENCES'),
     (Join-Path $resolvedSystem '06_PROJECT_SPECIFIC'),
+    $templateGeminiPath,
     (Join-Path $resolvedSystem 'scripts')
 )
 
@@ -77,6 +83,16 @@ foreach ($reqPath in $requiredPaths) {
         Write-Host ("  [FAIL] Missing: {0}" -f $reqPath)
     } else {
         Write-Host ("  [OK]   Exists : {0}" -f $reqPath)
+    }
+}
+
+if (Test-Path -LiteralPath $templateGeminiPath) {
+    $tplSize = (Get-Item -LiteralPath $templateGeminiPath).Length
+    if ($tplSize -ge 24000) {
+        $failures += ("templates\GEMINI.md size ({0} bytes) exceeds 24,000 bytes limit" -f $tplSize)
+        Write-Host ("  [FAIL] templates\GEMINI.md too large: {0} bytes" -f $tplSize)
+    } else {
+        Write-Host ("  [OK]   templates\GEMINI.md size: {0} bytes (< 24,000)" -f $tplSize)
     }
 }
 
@@ -129,8 +145,28 @@ if (Test-Path -LiteralPath $manifestPath) {
     }
 }
 
-# 3. SKILL.md frontmatter check
-Write-Host "`n[3/6] Checking SKILL.md YAML frontmatter (name:, description:)..."
+# 3. 01_GLOBAL_RULES & SKILL.md frontmatter check
+Write-Host "`n[3/6] Checking 01_GLOBAL_RULES (always_on) and SKILL.md (name:, description:) frontmatter..."
+$ruleFiles = @(Get-ChildItem -LiteralPath (Join-Path $resolvedSystem '01_GLOBAL_RULES') -Filter '*.md' -File | Where-Object { $_.Name -ne 'README.md' })
+foreach ($rf in $ruleFiles) {
+    $rContent = [System.IO.File]::ReadAllText($rf.FullName, [System.Text.Encoding]::UTF8)
+    $rMatch = [regex]::Match($rContent, '(?s)\A---\r?\n(.*?)\r?\n---')
+    if (-not $rMatch.Success) {
+        $failures += ("Global Rule missing YAML frontmatter: {0}" -f $rf.FullName)
+        Write-Host ("  [FAIL] Rule no frontmatter: {0}" -f $rf.Name)
+        continue
+    }
+    $rBody = $rMatch.Groups[1].Value
+    $hasTrigger = $rBody -match '(?m)^trigger:\s*always_on\s*$'
+    $hasRDesc = $rBody -match '(?m)^description:\s*\S+'
+    if (-not $hasTrigger -or -not $hasRDesc) {
+        $failures += ("Global Rule missing trigger: always_on or description: {0}" -f $rf.FullName)
+        Write-Host ("  [FAIL] Rule incomplete frontmatter: {0}" -f $rf.Name)
+    } else {
+        Write-Host ("  [OK]   Rule always_on: {0}" -f $rf.Name)
+    }
+}
+
 $skillFiles = @(Get-ChildItem -LiteralPath $resolvedSystem -Filter 'SKILL.md' -Recurse -File)
 if ($skillFiles.Count -eq 0) {
     $failures += 'No SKILL.md files found under GLOBAL_AI_KNOWLEDGE_SYSTEM'
@@ -156,30 +192,36 @@ if ($skillFiles.Count -eq 0) {
     }
 }
 
-# 4. py_compile check for do_bo_test.py
-Write-Host "`n[4/6] Checking Python syntax (py_compile) for do_bo_test.py..."
-$doBoTestPath = Join-Path (Join-Path (Join-Path (Join-Path $resolvedSystem '02_GLOBAL_SKILLS') 'kiem-thu-toan-dien') 'scripts') 'do_bo_test.py'
-if (-not (Test-Path -LiteralPath $doBoTestPath)) {
-    $failures += ("Missing do_bo_test.py: {0}" -f $doBoTestPath)
-    Write-Host ("  [FAIL] Missing: {0}" -f $doBoTestPath)
+# 4. py_compile check for do_bo_test.py and gadskit.py
+Write-Host "`n[4/6] Checking Python syntax (py_compile) for Python tools..."
+$pythonTargets = @(
+    (Join-Path (Join-Path (Join-Path (Join-Path $resolvedSystem '02_GLOBAL_SKILLS') 'kiem-thu-toan-dien') 'scripts') 'do_bo_test.py'),
+    (Join-Path (Join-Path $gadsSuitePath 'tools') 'gadskit.py')
+)
+
+$pyCmd = Get-Command python -ErrorAction SilentlyContinue
+if ($null -eq $pyCmd) {
+    $pyCmd = Get-Command py -ErrorAction SilentlyContinue
+}
+if ($null -eq $pyCmd) {
+    $failures += 'Python interpreter not found in PATH for py_compile check'
+    Write-Host "  [FAIL] Python interpreter not found."
 } else {
-    $pyCmd = Get-Command python -ErrorAction SilentlyContinue
-    if ($null -eq $pyCmd) {
-        $pyCmd = Get-Command py -ErrorAction SilentlyContinue
-    }
-    if ($null -eq $pyCmd) {
-        $failures += 'Python interpreter not found in PATH for py_compile check'
-        Write-Host "  [FAIL] Python interpreter not found."
-    } else {
-        $tempPyc = Join-Path $env:TEMP ("do_bo_test_verify_" + $PID + ".pyc")
+    foreach ($pyPath in $pythonTargets) {
+        if (-not (Test-Path -LiteralPath $pyPath)) {
+            $failures += ("Missing Python file: {0}" -f $pyPath)
+            Write-Host ("  [FAIL] Missing: {0}" -f $pyPath)
+            continue
+        }
+        $tempPyc = Join-Path $env:TEMP ("verify_py_" + $PID + "_" + ([IO.Path]::GetFileNameWithoutExtension($pyPath)) + ".pyc")
         try {
-            $pyCode = "import py_compile; py_compile.compile(r'" + $doBoTestPath.Replace("'", "\'") + "', cfile=r'" + $tempPyc.Replace("'", "\'") + "', doraise=True)"
+            $pyCode = "import py_compile; py_compile.compile(r'" + $pyPath.Replace("'", "\'") + "', cfile=r'" + $tempPyc.Replace("'", "\'") + "', doraise=True)"
             & $pyCmd.Source -B -c $pyCode
             if ($LASTEXITCODE -ne 0) {
-                $failures += ("py_compile failed for {0}" -f $doBoTestPath)
-                Write-Host ("  [FAIL] py_compile exit code: {0}" -f $LASTEXITCODE)
+                $failures += ("py_compile failed for {0}" -f $pyPath)
+                Write-Host ("  [FAIL] py_compile exit code {0}: {1}" -f $LASTEXITCODE, $pyPath)
             } else {
-                Write-Host ("  [OK]   py_compile passed: {0}" -f $doBoTestPath)
+                Write-Host ("  [OK]   py_compile passed: {0}" -f $pyPath)
             }
         } finally {
             if (Test-Path -LiteralPath $tempPyc) {

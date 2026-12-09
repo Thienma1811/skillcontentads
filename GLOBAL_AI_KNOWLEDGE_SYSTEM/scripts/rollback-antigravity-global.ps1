@@ -109,6 +109,48 @@ $restoreMap = @(
         Type       = 'Directory'
         SourcePath = (Join-Path (Join-Path (Join-Path $resolvedBackup 'config') 'skills') 'squad-7-agent')
         DestPath   = (Join-Path (Join-Path $TargetRoot 'skills') 'squad-7-agent')
+    },
+    [PSCustomObject]@{
+        Name       = 'Skill: gads-keyword-research'
+        Type       = 'Directory'
+        SourcePath = (Join-Path (Join-Path (Join-Path $resolvedBackup 'config') 'skills') 'gads-keyword-research')
+        DestPath   = (Join-Path (Join-Path $TargetRoot 'skills') 'gads-keyword-research')
+    },
+    [PSCustomObject]@{
+        Name       = 'Skill: gads-campaign-builder'
+        Type       = 'Directory'
+        SourcePath = (Join-Path (Join-Path (Join-Path $resolvedBackup 'config') 'skills') 'gads-campaign-builder')
+        DestPath   = (Join-Path (Join-Path $TargetRoot 'skills') 'gads-campaign-builder')
+    },
+    [PSCustomObject]@{
+        Name       = 'Skill: gads-account-audit'
+        Type       = 'Directory'
+        SourcePath = (Join-Path (Join-Path (Join-Path $resolvedBackup 'config') 'skills') 'gads-account-audit')
+        DestPath   = (Join-Path (Join-Path $TargetRoot 'skills') 'gads-account-audit')
+    },
+    [PSCustomObject]@{
+        Name       = 'Skill: gads-guardian-script'
+        Type       = 'Directory'
+        SourcePath = (Join-Path (Join-Path (Join-Path $resolvedBackup 'config') 'skills') 'gads-guardian-script')
+        DestPath   = (Join-Path (Join-Path $TargetRoot 'skills') 'gads-guardian-script')
+    },
+    [PSCustomObject]@{
+        Name       = 'Skill: gads-14day-optimizer'
+        Type       = 'Directory'
+        SourcePath = (Join-Path (Join-Path (Join-Path $resolvedBackup 'config') 'skills') 'gads-14day-optimizer')
+        DestPath   = (Join-Path (Join-Path $TargetRoot 'skills') 'gads-14day-optimizer')
+    },
+    [PSCustomObject]@{
+        Name       = 'Skill Support: gads-suite'
+        Type       = 'Directory'
+        SourcePath = (Join-Path (Join-Path (Join-Path $resolvedBackup 'config') 'skills') 'gads-suite')
+        DestPath   = (Join-Path (Join-Path $TargetRoot 'skills') 'gads-suite')
+    },
+    [PSCustomObject]@{
+        Name       = 'Skill (Optional): bao-cao-camp-2h'
+        Type       = 'Directory'
+        SourcePath = (Join-Path (Join-Path (Join-Path $resolvedBackup 'config') 'skills') 'bao-cao-camp-2h')
+        DestPath   = (Join-Path (Join-Path $TargetRoot 'skills') 'bao-cao-camp-2h')
     }
 )
 

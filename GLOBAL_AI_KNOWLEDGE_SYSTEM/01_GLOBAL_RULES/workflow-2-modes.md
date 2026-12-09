@@ -1,3 +1,8 @@
+---
+trigger: always_on
+description: Quy trình làm việc 2 chế độ thông minh (Thực thi tức thì vs Hỏi chốt + Master Plan MEPS v1.0) và quy tắc hiển thị trạng thái model, không treo task running.
+---
+
 # Quy Trình Làm Việc 2 Chế Độ Thông Minh (`Workflow 2 Modes`)
 
 > **Nguồn tổng hợp:** `C:\Users\Admin\.gemini\config\rules\workflow-collab-policy.md`  

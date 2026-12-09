@@ -1,3 +1,8 @@
+---
+trigger: always_on
+description: Zero Hang Policy cấp hệ thống chống treo lệnh terminal, PowerShell Start-Process, Electron/Playwright, Sub-Agent và nhãn 1 task running.
+---
+
 # Zero Hang Policy — Quy Chuẩn Chống Treo Lệnh, Electron & Sub-Agent
 
 > **Nguồn tổng hợp:** `C:\Users\Admin\.gemini\GEMINI.md` & `C:\Users\Admin\.gemini\config\rules\workflow-collab-policy.md`  

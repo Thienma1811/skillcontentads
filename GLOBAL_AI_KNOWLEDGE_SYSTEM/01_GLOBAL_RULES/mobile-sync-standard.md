@@ -1,3 +1,8 @@
+---
+trigger: always_on
+description: Quy chuẩn đồng bộ tài liệu (.docx, .md, .pdf, .xlsx, .csv, .txt, .zip) sang App Điện thoại em-iu-mobile và giới hạn GEMINI.md < 24KB.
+---
+
 # Quy Chuẩn Đồng Bộ Tài Liệu Sang App Điện Thoại (`em-iu-mobile`) & Giới Hạn `GEMINI.md`
 
 > **Nguồn tổng hợp:** `C:\Users\Admin\.gemini\GEMINI.md` & `C:\Users\Admin\.gemini\config\rules\multi-agent-orchestrator.md`  

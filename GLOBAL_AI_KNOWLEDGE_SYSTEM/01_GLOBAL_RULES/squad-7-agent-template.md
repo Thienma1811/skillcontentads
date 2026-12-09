@@ -1,3 +1,8 @@
+---
+trigger: always_on
+description: Mẫu điều phối đội hình 7 Agent cấp hệ thống (1 AI Lead + 5 Execution Workers + 1 Continuous Monitor) cho tác vụ nghiên cứu/triển khai đa tầng.
+---
+
 # Mẫu Điều Phối Đội Hình 7 Agent Cấp Hệ Thống (`Squad 7-Agent Template`)
 
 > **Nguồn tổng hợp:** `C:\Users\Admin\.gemini\config\rules\squad-7-agent-template.md`  

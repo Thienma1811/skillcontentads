@@ -86,6 +86,48 @@ $targets = @(
         Type         = 'Directory'
         SourcePath   = (Join-Path (Join-Path $configRoot 'skills') 'squad-7-agent')
         RelativePath = (Join-Path (Join-Path 'config' 'skills') 'squad-7-agent')
+    },
+    [PSCustomObject]@{
+        Name         = 'Skill: gads-keyword-research'
+        Type         = 'Directory'
+        SourcePath   = (Join-Path (Join-Path $configRoot 'skills') 'gads-keyword-research')
+        RelativePath = (Join-Path (Join-Path 'config' 'skills') 'gads-keyword-research')
+    },
+    [PSCustomObject]@{
+        Name         = 'Skill: gads-campaign-builder'
+        Type         = 'Directory'
+        SourcePath   = (Join-Path (Join-Path $configRoot 'skills') 'gads-campaign-builder')
+        RelativePath = (Join-Path (Join-Path 'config' 'skills') 'gads-campaign-builder')
+    },
+    [PSCustomObject]@{
+        Name         = 'Skill: gads-account-audit'
+        Type         = 'Directory'
+        SourcePath   = (Join-Path (Join-Path $configRoot 'skills') 'gads-account-audit')
+        RelativePath = (Join-Path (Join-Path 'config' 'skills') 'gads-account-audit')
+    },
+    [PSCustomObject]@{
+        Name         = 'Skill: gads-guardian-script'
+        Type         = 'Directory'
+        SourcePath   = (Join-Path (Join-Path $configRoot 'skills') 'gads-guardian-script')
+        RelativePath = (Join-Path (Join-Path 'config' 'skills') 'gads-guardian-script')
+    },
+    [PSCustomObject]@{
+        Name         = 'Skill: gads-14day-optimizer'
+        Type         = 'Directory'
+        SourcePath   = (Join-Path (Join-Path $configRoot 'skills') 'gads-14day-optimizer')
+        RelativePath = (Join-Path (Join-Path 'config' 'skills') 'gads-14day-optimizer')
+    },
+    [PSCustomObject]@{
+        Name         = 'Skill Support: gads-suite'
+        Type         = 'Directory'
+        SourcePath   = (Join-Path (Join-Path $configRoot 'skills') 'gads-suite')
+        RelativePath = (Join-Path (Join-Path 'config' 'skills') 'gads-suite')
+    },
+    [PSCustomObject]@{
+        Name         = 'Skill (Optional): bao-cao-camp-2h'
+        Type         = 'Directory'
+        SourcePath   = (Join-Path (Join-Path $configRoot 'skills') 'bao-cao-camp-2h')
+        RelativePath = (Join-Path (Join-Path 'config' 'skills') 'bao-cao-camp-2h')
     }
 )
 

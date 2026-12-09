@@ -1,0 +1,70 @@
+{
+  "name": "<Tên sản phẩm (domain)>",
+  "final_url": "https://<domain>/products/<slug>",
+  "account": { "id": "000-000-0000", "currency": "USD", "usd_per_unit": 1.0, "conversion_tag": "AW-XXXXXXXXX", "purchase_label": "AW-XXXXXXXXX/XXXX" },
+
+  "economics": {
+    "_note": "USD. cogs = giá vốn + ship. target_cpa theo tiền tệ tài khoản.",
+    "offers": [
+      { "name": "1 cái + ship", "revenue": 0, "cogs": 0 },
+      { "name": "2 cái", "revenue": 0, "cogs": 0 }
+    ],
+    "payment_fee_pct": 4.2,
+    "payment_fee_fixed": 0.30,
+    "target_cpa": 0
+  },
+
+  "research": {
+    "_note": "brand+product => tier1; exclusive => tier1; niche+format => tier2; toxic => negative; competitor => competitor; còn lại => review (người xếp).",
+    "brand_terms": [],
+    "product_terms": [],
+    "exclusive_terms": [],
+    "niche_terms": [],
+    "format_terms": ["chart", "book", "poster", "kit", "set"],
+    "buy_terms": ["buy", "for sale", "order", "price", "review", "reviews"],
+    "competitor_terms": [],
+    "toxic_tokens": ["free", "pdf", "download", "printable", "online", "wikipedia", "reddit", "ebay", "used", "coupon", "discount code", "how to", "what is", "when did"],
+    "must_keep": [],
+    "overrides": {},
+    "phrase_min_volume": { "tier1": 1000, "tier2": 300 }
+  },
+
+  "negatives": {
+    "_never_add_as_phrase": ["<bất kỳ cụm nào là một phần tên sản phẩm>", "review", "reviews", "gift"],
+    "phrase": ["free", "pdf", "download", "printable", "online", "wikipedia", "reddit", "ebay", "used", "coupon", "discount code", "how to", "what is", "when did"],
+    "exact": []
+  },
+
+  "campaigns": [
+    { "name": "<Brand>_Search_Tier1_Core", "budget": 100.0, "bid_strategy": "Maximize clicks", "max_cpc_limit": 1.0, "ad_group_cpc": 1.0, "locations": ["United States"], "language": "en", "status": "Paused" },
+    { "name": "<Brand>_Search_Tier2_Niche", "budget": 25.0, "bid_strategy": "Maximize clicks", "max_cpc_limit": 0.7, "ad_group_cpc": 0.7, "locations": ["United States"], "language": "en", "status": "Paused" }
+  ],
+
+  "ad_groups": [
+    { "name": "AG1_Core", "campaign": "<Brand>_Search_Tier1_Core", "tier": "tier1" },
+    { "name": "AG2_Niche", "campaign": "<Brand>_Search_Tier2_Niche", "tier": "tier2" }
+  ],
+
+  "ads": {
+    "_note": "headline <=30, description <=90, path <=15; 3 headline riêng pin 1 cho mỗi nhóm; shared: 12 headline + 3 description.",
+    "AG1_Core": { "path1": "", "path2": "", "headlines": [{ "text": "", "pin": 1 }, { "text": "", "pin": 1 }, { "text": "", "pin": 1 }], "descriptions": [""] },
+    "AG2_Niche": { "path1": "", "path2": "", "headlines": [{ "text": "", "pin": 1 }, { "text": "", "pin": 1 }, { "text": "", "pin": 1 }], "descriptions": [""] },
+    "shared": { "headlines": [], "descriptions": [] }
+  },
+
+  "assets": { "sitelinks": [], "callouts": [] },
+
+  "policy": {
+    "block_words": ["official", "fast shipping", "authentic", "#1", "best", "guaranteed results"],
+    "caps_ok": ["USA"],
+    "verify_claims": ["Free Shipping", "Money-Back"]
+  },
+
+  "guardian": {
+    "dry_run": true, "alert_email": "", "tag_lookback": "LAST_7_DAYS", "tag_alert_clicks": 80, "terms_lookback": "LAST_30_DAYS",
+    "protected_phrases": [],
+    "bid_guard": { "enabled": true, "lookback": "LAST_7_DAYS", "min_impressions": 50, "low_is": 0.72, "high_is": 0.88, "up": 1.10, "down": 0.92, "max_cpc": 1.5, "min_cpc": 0.3 }
+  },
+
+  "optimizer": { "maxconv_at": 15, "tcpa_at": 30, "scale_step_pct": 20 }
+}
