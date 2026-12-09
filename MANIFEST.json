@@ -1,0 +1,282 @@
+{
+  "schema_version": "1.0",
+  "name": "GLOBAL_AI_KNOWLEDGE_SYSTEM",
+  "version": "1.0.0",
+  "created_at": "2026-12-09",
+  "repository": "https://github.com/Thienma1811/skillcontentads.git",
+  "target_platform": "Windows Antigravity (Windows PowerShell 5.1)",
+  "scope_separation": {
+    "global_install_targets": {
+      "rules": {
+        "source": "GLOBAL_AI_KNOWLEDGE_SYSTEM/01_GLOBAL_RULES",
+        "destination": "~\\.gemini\\config\\rules\\"
+      },
+      "skills": {
+        "source": "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS",
+        "destination": "~\\.gemini\\config\\skills\\",
+        "installed_packages": [
+          "kiem-thu-toan-dien",
+          "squad-7-agent"
+        ]
+      }
+    },
+    "global_reference_subsystems": [
+      "GLOBAL_AI_KNOWLEDGE_SYSTEM/03_WORKFLOWS_SOP",
+      "GLOBAL_AI_KNOWLEDGE_SYSTEM/04_KNOWLEDGE_BASE",
+      "GLOBAL_AI_KNOWLEDGE_SYSTEM/05_USER_PREFERENCES"
+    ],
+    "protected_files_require_explicit_flag": {
+      "flag": "-IncludeGeminiMd",
+      "max_size_bytes": 24576,
+      "targets": [
+        "~\\.gemini\\GEMINI.md",
+        "~\\.gemini\\config\\GEMINI.md"
+      ]
+    },
+    "project_specific_excluded_from_global": {
+      "source": "GLOBAL_AI_KNOWLEDGE_SYSTEM/06_PROJECT_SPECIFIC",
+      "install_globally": false,
+      "reason": "Project-specific rules, store templates, and Git branch policies must only be loaded inside their corresponding project workspace."
+    }
+  },
+  "subsystems": [
+    {
+      "id": "01_GLOBAL_RULES",
+      "title": "Global Always-On Rules",
+      "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/01_GLOBAL_RULES",
+      "scope": "global",
+      "install_target": "~\\.gemini\\config\\rules\\",
+      "files": [
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/01_GLOBAL_RULES/mobile-sync-standard.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/01_GLOBAL_RULES/multi-agent-meps-v1.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/01_GLOBAL_RULES/persona-co-ngok.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/01_GLOBAL_RULES/squad-7-agent-template.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/01_GLOBAL_RULES/workflow-2-modes.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/01_GLOBAL_RULES/zero-hang-policy.md"
+      ]
+    },
+    {
+      "id": "02_GLOBAL_SKILLS",
+      "title": "Global Skills & Catalog",
+      "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS",
+      "scope": "global",
+      "install_target": "~\\.gemini\\config\\skills\\",
+      "files": [
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/README.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/global-skills-catalog.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/kiem-thu-toan-dien/SKILL.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/kiem-thu-toan-dien/references/chap-chon-va-cham.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/kiem-thu-toan-dien/references/differential.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/kiem-thu-toan-dien/references/e2e.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/kiem-thu-toan-dien/references/mau-bao-cao.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/kiem-thu-toan-dien/references/property.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/kiem-thu-toan-dien/scripts/do_bo_test.py",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/squad-7-agent/SKILL.md"
+      ]
+    },
+    {
+      "id": "03_WORKFLOWS_SOP",
+      "title": "Standard Operating Procedures (SOP)",
+      "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/03_WORKFLOWS_SOP",
+      "scope": "global_reference",
+      "install_target": "reference_only",
+      "files": [
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/03_WORKFLOWS_SOP/3-tier-testing-t0-t1-t2.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/03_WORKFLOWS_SOP/git-team-branch-policy.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/03_WORKFLOWS_SOP/google-ads-scripts-scheduled-sync.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/03_WORKFLOWS_SOP/meps-v1-dag-execution.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/03_WORKFLOWS_SOP/timezone-currency-normalization-gmt7.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/03_WORKFLOWS_SOP/zero-touch-cdp-gaql-architecture.md"
+      ]
+    },
+    {
+      "id": "04_KNOWLEDGE_BASE",
+      "title": "Technical Knowledge Base & Lessons Learned",
+      "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/04_KNOWLEDGE_BASE",
+      "scope": "global_reference",
+      "install_target": "reference_only",
+      "files": [
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/04_KNOWLEDGE_BASE/chrome-cdp-zero-hang.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/04_KNOWLEDGE_BASE/gaql-timezone-fx-ledger.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/04_KNOWLEDGE_BASE/google-ads-bidding-and-negatives.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/04_KNOWLEDGE_BASE/google-sheets-indirect-and-locale.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/04_KNOWLEDGE_BASE/shopify-custom-pixel-and-cdp.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/04_KNOWLEDGE_BASE/telegram-bot-html-chunking.md"
+      ]
+    },
+    {
+      "id": "05_USER_PREFERENCES",
+      "title": "User Preferences & Windows Environment Constraints",
+      "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/05_USER_PREFERENCES",
+      "scope": "global_reference",
+      "install_target": "reference_only",
+      "files": [
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/05_USER_PREFERENCES/environment-constraints-windows.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/05_USER_PREFERENCES/reporting-standards.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/05_USER_PREFERENCES/working-preferences.md"
+      ]
+    },
+    {
+      "id": "06_PROJECT_SPECIFIC",
+      "title": "Project-Specific Templates & Policies (Anonymized)",
+      "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/06_PROJECT_SPECIFIC",
+      "scope": "project_specific",
+      "install_target": "project_workspace_only",
+      "files": [
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/06_PROJECT_SPECIFIC/README.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/06_PROJECT_SPECIFIC/adamshistory-us/project-overview.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/06_PROJECT_SPECIFIC/adamshistory-us/bao-cao-camp-2h/SKILL.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/06_PROJECT_SPECIFIC/adamshistory-us/gads-dropship-skills-index.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/06_PROJECT_SPECIFIC/lythor-marketing/git-team-policy.md"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "mobile-sync-standard",
+      "scope": "global",
+      "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/01_GLOBAL_RULES/mobile-sync-standard.md"
+    },
+    {
+      "id": "multi-agent-meps-v1",
+      "scope": "global",
+      "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/01_GLOBAL_RULES/multi-agent-meps-v1.md"
+    },
+    {
+      "id": "persona-co-ngok",
+      "scope": "global",
+      "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/01_GLOBAL_RULES/persona-co-ngok.md"
+    },
+    {
+      "id": "squad-7-agent-template",
+      "scope": "global",
+      "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/01_GLOBAL_RULES/squad-7-agent-template.md"
+    },
+    {
+      "id": "workflow-2-modes",
+      "scope": "global",
+      "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/01_GLOBAL_RULES/workflow-2-modes.md"
+    },
+    {
+      "id": "zero-hang-policy",
+      "scope": "global",
+      "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/01_GLOBAL_RULES/zero-hang-policy.md"
+    },
+    {
+      "id": "lythor-git-team-policy",
+      "scope": "project_specific",
+      "project": "lythor-marketing",
+      "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/06_PROJECT_SPECIFIC/lythor-marketing/git-team-policy.md"
+    }
+  ],
+  "skills": [
+    {
+      "name": "kiem-thu-toan-dien",
+      "scope": "global",
+      "packaged": true,
+      "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/kiem-thu-toan-dien/SKILL.md",
+      "scripts": [
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/kiem-thu-toan-dien/scripts/do_bo_test.py"
+      ]
+    },
+    {
+      "name": "squad-7-agent",
+      "scope": "global",
+      "packaged": true,
+      "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/squad-7-agent/SKILL.md"
+    },
+    {
+      "name": "global-skills-catalog",
+      "scope": "global_index",
+      "packaged": false,
+      "total_indexed_in_config_skills": 73,
+      "total_indexed_builtin_skills": 17,
+      "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/global-skills-catalog.md"
+    },
+    {
+      "name": "bao-cao-camp-2h",
+      "scope": "project_specific",
+      "project": "adamshistory-us",
+      "packaged": true,
+      "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/06_PROJECT_SPECIFIC/adamshistory-us/bao-cao-camp-2h/SKILL.md"
+    },
+    {
+      "name": "gads-dropship-skills-index",
+      "scope": "project_specific",
+      "project": "adamshistory-us",
+      "packaged": false,
+      "indexed_skills": [
+        "gads-keyword-research",
+        "gads-campaign-builder",
+        "gads-account-audit",
+        "gads-guardian-script",
+        "gads-14day-optimizer"
+      ],
+      "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/06_PROJECT_SPECIFIC/adamshistory-us/gads-dropship-skills-index.md"
+    }
+  ],
+  "sop": [
+    "GLOBAL_AI_KNOWLEDGE_SYSTEM/03_WORKFLOWS_SOP/3-tier-testing-t0-t1-t2.md",
+    "GLOBAL_AI_KNOWLEDGE_SYSTEM/03_WORKFLOWS_SOP/git-team-branch-policy.md",
+    "GLOBAL_AI_KNOWLEDGE_SYSTEM/03_WORKFLOWS_SOP/google-ads-scripts-scheduled-sync.md",
+    "GLOBAL_AI_KNOWLEDGE_SYSTEM/03_WORKFLOWS_SOP/meps-v1-dag-execution.md",
+    "GLOBAL_AI_KNOWLEDGE_SYSTEM/03_WORKFLOWS_SOP/timezone-currency-normalization-gmt7.md",
+    "GLOBAL_AI_KNOWLEDGE_SYSTEM/03_WORKFLOWS_SOP/zero-touch-cdp-gaql-architecture.md"
+  ],
+  "knowledge_base": {
+    "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/04_KNOWLEDGE_BASE",
+    "scope": "global_reference",
+    "files": [
+      "GLOBAL_AI_KNOWLEDGE_SYSTEM/04_KNOWLEDGE_BASE/chrome-cdp-zero-hang.md",
+      "GLOBAL_AI_KNOWLEDGE_SYSTEM/04_KNOWLEDGE_BASE/gaql-timezone-fx-ledger.md",
+      "GLOBAL_AI_KNOWLEDGE_SYSTEM/04_KNOWLEDGE_BASE/google-ads-bidding-and-negatives.md",
+      "GLOBAL_AI_KNOWLEDGE_SYSTEM/04_KNOWLEDGE_BASE/google-sheets-indirect-and-locale.md",
+      "GLOBAL_AI_KNOWLEDGE_SYSTEM/04_KNOWLEDGE_BASE/shopify-custom-pixel-and-cdp.md",
+      "GLOBAL_AI_KNOWLEDGE_SYSTEM/04_KNOWLEDGE_BASE/telegram-bot-html-chunking.md"
+    ]
+  },
+  "scripts": [
+    {
+      "name": "backup-antigravity-global.ps1",
+      "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/scripts/backup-antigravity-global.ps1",
+      "powershell_min_version": "5.1",
+      "supports_dry_run": true,
+      "description": "Backs up Global GEMINI.md files, rules, and custom skills into a timestamped backup directory."
+    },
+    {
+      "name": "install-antigravity-global.ps1",
+      "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/scripts/install-antigravity-global.ps1",
+      "powershell_min_version": "5.1",
+      "supports_dry_run": true,
+      "dry_run_by_default": true,
+      "description": "Safely installs Global Rules and Global Skills after pre-install backup; skips GEMINI.md unless -IncludeGeminiMd and excludes 06_PROJECT_SPECIFIC."
+    },
+    {
+      "name": "rollback-antigravity-global.ps1",
+      "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/scripts/rollback-antigravity-global.ps1",
+      "powershell_min_version": "5.1",
+      "supports_dry_run": true,
+      "description": "Restores Global Antigravity configuration from the latest backup or a specified -BackupPath."
+    },
+    {
+      "name": "verify-knowledge-system.ps1",
+      "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/scripts/verify-knowledge-system.ps1",
+      "powershell_min_version": "5.1",
+      "supports_dry_run": true,
+      "description": "Verifies directory layout, MANIFEST.json, SKILL.md frontmatter, Python syntax for do_bo_test.py, PowerShell 5.1 AST syntax, and runs secret-scan.ps1."
+    },
+    {
+      "name": "secret-scan.ps1",
+      "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/scripts/secret-scan.ps1",
+      "powershell_min_version": "5.1",
+      "supports_dry_run": true,
+      "description": "Scans repository for API keys, Telegram bot tokens, private key headers, auth parameters, and real Google Sheet IDs."
+    }
+  ],
+  "documentation": [
+    "README.md",
+    "GLOBAL_AI_KNOWLEDGE_SYSTEM/README.md",
+    "GLOBAL_AI_KNOWLEDGE_SYSTEM/SOURCE_INVENTORY.md",
+    "GLOBAL_AI_KNOWLEDGE_SYSTEM/06_PROJECT_SPECIFIC/README.md"
+  ]
+}

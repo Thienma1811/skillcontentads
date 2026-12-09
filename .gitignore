@@ -1,0 +1,37 @@
+# ==============================================================================
+# Secrets, Credentials & Local Environment (NEVER COMMIT)
+# ==============================================================================
+.env
+.env.*
+!.env.example
+!.env.dropship.example
+
+*.pem
+*.key
+*secret*
+*credentials*
+*token*
+gcp-*.json
+secrets/
+
+# Keep legitimate security scanner script tracked
+!GLOBAL_AI_KNOWLEDGE_SYSTEM/scripts/secret-scan.ps1
+
+# ==============================================================================
+# Runtime State, Caches, Logs & Backups
+# ==============================================================================
+.hourly_cache.json
+.last_notified_order.json
+*.local.json
+*.log
+backups/
+
+# ==============================================================================
+# Dependencies, Build Artifacts & OS Metadata
+# ==============================================================================
+node_modules/
+__pycache__/
+*.pyc
+.ruff_cache/
+.DS_Store
+Thumbs.db
