@@ -147,6 +147,36 @@ $restoreMap = @(
         DestPath   = (Join-Path (Join-Path $TargetRoot 'skills') 'gads-suite')
     },
     [PSCustomObject]@{
+        Name       = 'Skill: gads-competitor-trademark-intel'
+        Type       = 'Directory'
+        SourcePath = (Join-Path (Join-Path (Join-Path $resolvedBackup 'config') 'skills') 'gads-competitor-trademark-intel')
+        DestPath   = (Join-Path (Join-Path $TargetRoot 'skills') 'gads-competitor-trademark-intel')
+    },
+    [PSCustomObject]@{
+        Name       = 'Skill: gads-multi-account-waterfall-scale'
+        Type       = 'Directory'
+        SourcePath = (Join-Path (Join-Path (Join-Path $resolvedBackup 'config') 'skills') 'gads-multi-account-waterfall-scale')
+        DestPath   = (Join-Path (Join-Path $TargetRoot 'skills') 'gads-multi-account-waterfall-scale')
+    },
+    [PSCustomObject]@{
+        Name       = 'Skill: gads-shopping-pmax-expansion'
+        Type       = 'Directory'
+        SourcePath = (Join-Path (Join-Path (Join-Path $resolvedBackup 'config') 'skills') 'gads-shopping-pmax-expansion')
+        DestPath   = (Join-Path (Join-Path $TargetRoot 'skills') 'gads-shopping-pmax-expansion')
+    },
+    [PSCustomObject]@{
+        Name       = 'Skill: gads-forensic-realtime-pnl-bot'
+        Type       = 'Directory'
+        SourcePath = (Join-Path (Join-Path (Join-Path $resolvedBackup 'config') 'skills') 'gads-forensic-realtime-pnl-bot')
+        DestPath   = (Join-Path (Join-Path $TargetRoot 'skills') 'gads-forensic-realtime-pnl-bot')
+    },
+    [PSCustomObject]@{
+        Name       = 'Skill Support: gads-pioneer-playbook'
+        Type       = 'Directory'
+        SourcePath = (Join-Path (Join-Path (Join-Path $resolvedBackup 'config') 'skills') 'gads-pioneer-playbook')
+        DestPath   = (Join-Path (Join-Path $TargetRoot 'skills') 'gads-pioneer-playbook')
+    },
+    [PSCustomObject]@{
         Name       = 'Skill (Optional): bao-cao-camp-2h'
         Type       = 'Directory'
         SourcePath = (Join-Path (Join-Path (Join-Path $resolvedBackup 'config') 'skills') 'bao-cao-camp-2h')

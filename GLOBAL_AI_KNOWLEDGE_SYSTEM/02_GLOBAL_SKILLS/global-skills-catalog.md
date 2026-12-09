@@ -8,7 +8,7 @@ Tài liệu kiểm kê đầy đủ toàn bộ **73 thư mục skills** hiện c
 
 | Phân loại | Số lượng | Trạng thái trong `GLOBAL_AI_KNOWLEDGE_SYSTEM` |
 |---|---:|---|
-| **(a) Custom Global Skills** (đóng gói đầy đủ) | `2` | Đóng gói nguyên vẹn trong `02_GLOBAL_SKILLS/` (`kiem-thu-toan-dien/`, `squad-7-agent/`) |
+| **(a) Custom Global Skills** (đóng gói đầy đủ) | `11` | Đóng gói nguyên vẹn trong `02_GLOBAL_SKILLS/` (`kiem-thu-toan-dien/`, `squad-7-agent/`, `gads-suite/` [5 skills], `gads-pioneer-playbook/` [4 skills]) |
 | **(b) Project-Specific Skill** (tách riêng) | `1` | Nằm ở `d:\2. Antigravity\.agent\skills\bao-cao-camp-2h\` (không nằm trong `~/.gemini/config/skills/`), tách sang `06_PROJECT_SPECIFIC/` |
 | **(c) Builtin / ClaudeKit / Superpowers Skills** | `71` | Liệt kê & phân nhóm theo chức năng bên dưới |
 | **Tổng số thư mục trong `C:\Users\Admin\.gemini\config\skills\`** | **`73`** | `2 (Custom Global) + 71 (ClaudeKit/Superpowers/Library) = 73` |
@@ -25,6 +25,15 @@ Hai skill tùy biến cốt lõi áp dụng chung cho mọi dự án, đồng b�
 |---:|---|---|---|
 | 1 | `kiem-thu-toan-dien` | `SKILL.md`, `references/` (`chap-chon-va-cham.md`, `differential.md`, `e2e.md`, `mau-bao-cao.md`, `property.md`), `scripts/do_bo_test.py` | Quy trình kiểm thử toàn diện 7 bước cho AI agent: chọn đúng loại test (E2E, Property, Differential, Unit), chia tầng `T0 -> T1 -> T2 -> T3`, chống test chập chờn/chậm, điều kiện hoàn thành và mẫu báo cáo chuẩn. |
 | 2 | `squad-7-agent` | `SKILL.md` | Quy trình điều phối đội hình 7 Agent cấp hệ thống: `1 AI Lead` (Argon 4 High) + `5 Execution Workers` chạy song song theo chuẩn `MEPS v1.0` + `1 Continuous Monitor` giám sát liên tục và QA chéo. |
+| 3 | `gads-keyword-research` | `gads-suite/gads-keyword-research/SKILL.md`, `tools/gadskit.py` | Nghiên cứu từ khóa từ CSV Keyword Planner, phân tầng Tier1/Tier2/Negative và tính CPA hòa vốn. |
+| 4 | `gads-campaign-builder` | `gads-suite/gads-campaign-builder/SKILL.md`, `tools/gadskit.py` | Thiết kế cấu trúc chiến dịch Search, RSA 15H/4D sạch chính sách và xuất file Google Ads Editor CSV. |
+| 5 | `gads-account-audit` | `gads-suite/gads-account-audit/SKILL.md`, `tools/gadskit.py` | Kiểm toán 5 lớp tài khoản Google Ads: Conversion Pixel, Phủ định xung đột, Thầu, Cấu trúc, Trang đích. |
+| 6 | `gads-guardian-script` | `gads-suite/gads-guardian-script/SKILL.md`, `tools/gadskit.py` | Sinh Google Ads Script GAQL canh sức khỏe camp, lọc cụm từ tìm kiếm và bảo vệ vị trí Top 1. |
+| 7 | `gads-14day-optimizer` | `gads-suite/gads-14day-optimizer/SKILL.md`, `tools/gadskit.py` | Lộ trình tối ưu hóa 14 ngày đầu theo 3 pha: Max Clicks → Max Conversions → Target CPA & Scale. |
+| 8 | `gads-competitor-trademark-intel` | `gads-pioneer-playbook/gads-competitor-trademark-intel/SKILL.md` + `references/` | **[Pioneer 1,000+ Đơn]** Khám đối thủ qua Ads Transparency/SimilarWeb, kiểm tra nhãn hiệu USPTO, đấu thầu hợp pháp từ khóa thương hiệu đối thủ viral 0% gậy bản quyền & khai phá 4 mỏ từ khóa bỏ sót. |
+| 9 | `gads-multi-account-waterfall-scale` | `gads-pioneer-playbook/gads-multi-account-waterfall-scale/SKILL.md` + `references/` | **[Pioneer 1,000+ Đơn]** Chiến thuật Tam giác 3 Tài khoản `Waterfall Bidding`, tách nhóm `Exact Cross-Negatives` hưởng ké máy học 400+ đơn, Sitelinks vs RSA, mở van cạn ngân sách giờ vàng & kỷ luật giờ ngủ Mỹ. |
+| 10 | `gads-shopping-pmax-expansion` | `gads-pioneer-playbook/gads-shopping-pmax-expansion/SKILL.md` + `references/` | **[Pioneer 1,000+ Đơn]** Lộ trình mở rộng hệ sinh thái Google không đốt tiền: GMC sạch chống `Misrepresentation` → `Standard Shopping` chiếm 2 mặt tiền CPC rẻ bằng 1/2 Search → `PMax` khóa rào chống ăn cắp đơn Search. |
+| 11 | `gads-forensic-realtime-pnl-bot` | `gads-pioneer-playbook/gads-forensic-realtime-pnl-bot/SKILL.md` + `references/` | **[Pioneer 1,000+ Đơn]** Đo lường lãi ròng tiền thật `GMT+7` & Telegram Bot, chống ảo giác CPA trễ Pixel trên Google Ads UI (`$37.83` ảo vs `$12.61` thật) & checklist 22 bẫy số liệu pháp y. |
 
 ---
 

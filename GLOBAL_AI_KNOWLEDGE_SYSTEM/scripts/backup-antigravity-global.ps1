@@ -124,6 +124,36 @@ $targets = @(
         RelativePath = (Join-Path (Join-Path 'config' 'skills') 'gads-suite')
     },
     [PSCustomObject]@{
+        Name         = 'Skill: gads-competitor-trademark-intel'
+        Type         = 'Directory'
+        SourcePath   = (Join-Path (Join-Path $configRoot 'skills') 'gads-competitor-trademark-intel')
+        RelativePath = (Join-Path (Join-Path 'config' 'skills') 'gads-competitor-trademark-intel')
+    },
+    [PSCustomObject]@{
+        Name         = 'Skill: gads-multi-account-waterfall-scale'
+        Type         = 'Directory'
+        SourcePath   = (Join-Path (Join-Path $configRoot 'skills') 'gads-multi-account-waterfall-scale')
+        RelativePath = (Join-Path (Join-Path 'config' 'skills') 'gads-multi-account-waterfall-scale')
+    },
+    [PSCustomObject]@{
+        Name         = 'Skill: gads-shopping-pmax-expansion'
+        Type         = 'Directory'
+        SourcePath   = (Join-Path (Join-Path $configRoot 'skills') 'gads-shopping-pmax-expansion')
+        RelativePath = (Join-Path (Join-Path 'config' 'skills') 'gads-shopping-pmax-expansion')
+    },
+    [PSCustomObject]@{
+        Name         = 'Skill: gads-forensic-realtime-pnl-bot'
+        Type         = 'Directory'
+        SourcePath   = (Join-Path (Join-Path $configRoot 'skills') 'gads-forensic-realtime-pnl-bot')
+        RelativePath = (Join-Path (Join-Path 'config' 'skills') 'gads-forensic-realtime-pnl-bot')
+    },
+    [PSCustomObject]@{
+        Name         = 'Skill Support: gads-pioneer-playbook'
+        Type         = 'Directory'
+        SourcePath   = (Join-Path (Join-Path $configRoot 'skills') 'gads-pioneer-playbook')
+        RelativePath = (Join-Path (Join-Path 'config' 'skills') 'gads-pioneer-playbook')
+    },
+    [PSCustomObject]@{
         Name         = 'Skill (Optional): bao-cao-camp-2h'
         Type         = 'Directory'
         SourcePath   = (Join-Path (Join-Path $configRoot 'skills') 'bao-cao-camp-2h')

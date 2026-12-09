@@ -55,3 +55,9 @@ Antigravity phát hiện và ưu tiên áp dụng skill theo **thứ tự phân 
   - `scripts/do_bo_test.py`
 - `squad-7-agent/` — Bản đóng gói đầy đủ Custom Global Skill **Điều phối đội hình 7 Agent**:
   - `SKILL.md`
+- `gads-suite/` — Bộ 5 Skills cơ bản cho Google Search Ads (`gads-keyword-research`, `gads-campaign-builder`, `gads-account-audit`, `gads-guardian-script`, `gads-14day-optimizer`) kèm CLI `tools/gadskit.py` và `products/_template/product.json`.
+- `gads-pioneer-playbook/` — **Bộ 4 Skills Tiên Phong Thực Chiến (`0 -> 1,000+ Đơn`)** được cập nhật liên tục từ phiên tiên phong dẫn đường:
+  - `gads-competitor-trademark-intel/` (`SKILL.md` + `references/`) — Khám đối thủ Ads Transparency/SimilarWeb, kiểm tra nhãn hiệu USPTO, đấu thầu hợp pháp từ khóa thương hiệu đối thủ viral 0% gậy bản quyền & săn 4 mỏ từ khóa bỏ sót.
+  - `gads-multi-account-waterfall-scale/` (`SKILL.md` + `references/`) — Chiến thuật Tam giác 3 Tài khoản `Waterfall Bidding`, tách nhóm `Exact Cross-Negatives` hưởng ké máy học 400+ đơn, Sitelinks vs RSA, mở van cạn ngân sách giờ vàng & kỷ luật giờ ngủ Mỹ.
+  - `gads-shopping-pmax-expansion/` (`SKILL.md` + `references/`) — Lộ trình mở rộng GMC sạch chống `Misrepresentation` -> `Standard Shopping` chiếm 2 mặt tiền CPC rẻ bằng 1/2 Search -> `PMax` khóa hàng rào không ăn cắp đơn Search.
+  - `gads-forensic-realtime-pnl-bot/` (`SKILL.md` + `references/`) — Hệ thống đo lường lãi ròng tiền thật `GMT+7` & Telegram Bot, chống ảo giác CPA trễ Pixel trên Google Ads UI (`$37.83` ảo vs `$12.61` thật) và checklist 22 bẫy số liệu pháp y.

@@ -15,18 +15,19 @@ skillcontentads/
     ├── README.md                     # Hướng dẫn chi tiết cho người dùng & AI Agent
     ├── SOURCE_INVENTORY.md           # Kiểm kê nguồn audit, loại trừ bảo mật & ngoài phạm vi
     ├── 01_GLOBAL_RULES/              # Quy chuẩn toàn cục (xưng hô, MEPS v1.0, Zero Hang, 2 chế độ)
-    ├── 02_GLOBAL_SKILLS/             # Kỹ năng toàn cục (kiem-thu-toan-dien, squad-7-agent, catalog)
-    ├── 03_WORKFLOWS_SOP/             # Quy trình thao tác chuẩn & kịch bản vận hành
-    ├── 04_KNOWLEDGE_BASE/            # Bài học kỹ thuật, kiến trúc & kinh nghiệm xử lý sự cố
+    ├── 02_GLOBAL_SKILLS/             # Kỹ năng toàn cục (kiem-thu-toan-dien, squad-7-agent, gads-suite, gads-pioneer-playbook)
+    ├── 03_WORKFLOWS_SOP/             # Quy trình thao tác chuẩn & SOP cập nhật liên tục từ phiên tiên phong
+    ├── 04_KNOWLEDGE_BASE/            # Bài học kỹ thuật, kiến trúc & Sổ tay thực chiến 1,000+ đơn
     ├── 05_USER_PREFERENCES/          # Ràng buộc Windows PS 5.1, chuẩn báo cáo & tác phong làm việc
     ├── 06_PROJECT_SPECIFIC/          # Tài liệu tách riêng theo từng dự án (KHÔNG cài vào Global)
     │   ├── README.md
     │   ├── adamshistory-us/          # Kiến trúc Dropship & Google Ads (đã ẩn danh hóa 100%)
     │   └── lythor-marketing/         # Quy tắc phối hợp Git nhánh coder-dev
-    └── scripts/                      # 5 script PowerShell 5.1 (hỗ trợ -DryRun)
+    └── scripts/                      # 6 script PowerShell 5.1 (hỗ trợ -DryRun)
         ├── backup-antigravity-global.ps1
         ├── install-antigravity-global.ps1
         ├── rollback-antigravity-global.ps1
+        ├── sync-pioneer-skills.ps1
         ├── verify-knowledge-system.ps1
         └── secret-scan.ps1
 ```
@@ -51,8 +52,17 @@ skillcontentads/
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File .\GLOBAL_AI_KNOWLEDGE_SYSTEM\scripts\install-antigravity-global.ps1 -Apply
    ```
-   - Script sẽ tự động sao lưu cấu hình hiện tại vào `~\.gemini\backups\antigravity-global\backup-<timestamp>`, sau đó cài `01_GLOBAL_RULES\` sang `~\.gemini\config\rules\` và `02_GLOBAL_SKILLS\` (`kiem-thu-toan-dien`, `squad-7-agent`) sang `~\.gemini\config\skills\`.
+   - Script sẽ tự động sao lưu cấu hình hiện tại vào `~\.gemini\backups\antigravity-global\backup-<timestamp>`, sau đó cài `01_GLOBAL_RULES\` sang `~\.gemini\config\rules\` và `02_GLOBAL_SKILLS\` (`kiem-thu-toan-dien`, `squad-7-agent`, `gads-suite` 5 skills + `gads-pioneer-playbook` 4 skills thực chiến 1,000+ đơn) sang `~\.gemini\config\skills\`.
    - Chỉ khi muốn cập nhật cả `GEMINI.md` (với file nguồn `< 24KB`), mới truyền thêm `-IncludeGeminiMd -GeminiMdSource <path>`.
+
+4. **Bước 4 — Đồng bộ liên tục từ Phiên Tiên Phong lên Global Skills & GitHub (`Living Pioneer Sync`):**
+   ```powershell
+   # Kiểm tra thử (-DryRun mặc định)
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\GLOBAL_AI_KNOWLEDGE_SYSTEM\scripts\sync-pioneer-skills.ps1
+
+   # Đồng bộ vào Global Skills & đẩy bản nâng cấp mới lên GitHub
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\GLOBAL_AI_KNOWLEDGE_SYSTEM\scripts\sync-pioneer-skills.ps1 -Apply -CommitAndPush -Message "feat(pioneer): add new Google Ads insight"
+   ```
 
 ---
 

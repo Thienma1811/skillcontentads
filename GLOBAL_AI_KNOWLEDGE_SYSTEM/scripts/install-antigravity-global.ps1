@@ -89,6 +89,7 @@ $backupScript = Join-Path $scriptDir 'backup-antigravity-global.ps1'
 $rulesSourceDir = Join-Path $systemRoot '01_GLOBAL_RULES'
 $skillsSourceDir = Join-Path $systemRoot '02_GLOBAL_SKILLS'
 $gadsSuiteSourceDir = Join-Path $skillsSourceDir 'gads-suite'
+$gadsPioneerSourceDir = Join-Path $skillsSourceDir 'gads-pioneer-playbook'
 $targetRulesDir = Join-Path $TargetRoot 'rules'
 $targetSkillsDir = Join-Path $TargetRoot 'skills'
 
@@ -99,6 +100,12 @@ $gadsSkillNames = @(
     'gads-account-audit',
     'gads-guardian-script',
     'gads-14day-optimizer'
+)
+$gadsPioneerSkillNames = @(
+    'gads-competitor-trademark-intel',
+    'gads-multi-account-waterfall-scale',
+    'gads-shopping-pmax-expansion',
+    'gads-forensic-realtime-pnl-bot'
 )
 
 if (-not (Test-Path -LiteralPath $backupScript)) {
@@ -115,6 +122,10 @@ if (-not (Test-Path -LiteralPath $skillsSourceDir)) {
 }
 if (-not (Test-Path -LiteralPath $gadsSuiteSourceDir)) {
     Write-Error ("Google Ads suite source directory not found: {0}" -f $gadsSuiteSourceDir)
+    exit 1
+}
+if (-not (Test-Path -LiteralPath $gadsPioneerSourceDir)) {
+    Write-Error ("Google Ads pioneer playbook source directory not found: {0}" -f $gadsPioneerSourceDir)
     exit 1
 }
 
@@ -206,6 +217,37 @@ if ($isDryRun) {
     }
     Copy-DirectoryContent -SourceDir $gadsSuiteSourceDir -DestinationDir $dstGadsSuiteSupport
     Write-Host ("[OK] Installed gads-suite (tools/gadskit.py + products/_template): {0}" -f $dstGadsSuiteSupport)
+}
+
+foreach ($pioneerName in $gadsPioneerSkillNames) {
+    $srcPioneer = Join-Path $gadsPioneerSourceDir $pioneerName
+    $dstPioneer = Join-Path $targetSkillsDir $pioneerName
+
+    if (-not (Test-Path -LiteralPath $srcPioneer)) {
+        Write-Error ("Required Google Ads Pioneer Skill missing in package: {0}" -f $srcPioneer)
+        exit 1
+    }
+
+    if ($isDryRun) {
+        Write-Host ("[DRY-RUN] Would install gads pioneer skill: {0} -> {1}" -f $srcPioneer, $dstPioneer)
+    } else {
+        if (Test-Path -LiteralPath $dstPioneer) {
+            Remove-Item -LiteralPath $dstPioneer -Recurse -Force
+        }
+        Copy-DirectoryContent -SourceDir $srcPioneer -DestinationDir $dstPioneer
+        Write-Host ("[OK] Installed gads pioneer skill: {0}" -f $dstPioneer)
+    }
+}
+
+$dstGadsPioneerSupport = Join-Path $targetSkillsDir 'gads-pioneer-playbook'
+if ($isDryRun) {
+    Write-Host ("[DRY-RUN] Would install gads-pioneer-playbook index & bundle: {0} -> {1}" -f $gadsPioneerSourceDir, $dstGadsPioneerSupport)
+} else {
+    if (Test-Path -LiteralPath $dstGadsPioneerSupport) {
+        Remove-Item -LiteralPath $dstGadsPioneerSupport -Recurse -Force
+    }
+    Copy-DirectoryContent -SourceDir $gadsPioneerSourceDir -DestinationDir $dstGadsPioneerSupport
+    Write-Host ("[OK] Installed gads-pioneer-playbook bundle: {0}" -f $dstGadsPioneerSupport)
 }
 
 if ($IncludeBaoCaoCamp2h) {

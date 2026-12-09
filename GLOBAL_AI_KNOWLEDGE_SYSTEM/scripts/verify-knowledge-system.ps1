@@ -58,6 +58,7 @@ $failures = @()
 Write-Host "`n[1/6] Checking directory structure, gads-suite, and templates\GEMINI.md..."
 $templateGeminiPath = Join-Path (Join-Path $resolvedSystem 'templates') 'GEMINI.md'
 $gadsSuitePath = Join-Path (Join-Path $resolvedSystem '02_GLOBAL_SKILLS') 'gads-suite'
+$gadsPioneerPath = Join-Path (Join-Path $resolvedSystem '02_GLOBAL_SKILLS') 'gads-pioneer-playbook'
 $requiredPaths = @(
     (Join-Path $resolvedRepo '.gitignore'),
     (Join-Path $resolvedRepo 'README.md'),
@@ -69,12 +70,21 @@ $requiredPaths = @(
     $gadsSuitePath,
     (Join-Path $gadsSuitePath 'tools\gadskit.py'),
     (Join-Path $gadsSuitePath 'products\_template\product.json'),
+    $gadsPioneerPath,
+    (Join-Path $gadsPioneerPath 'README.md'),
+    (Join-Path $gadsPioneerPath 'gads-competitor-trademark-intel\SKILL.md'),
+    (Join-Path $gadsPioneerPath 'gads-multi-account-waterfall-scale\SKILL.md'),
+    (Join-Path $gadsPioneerPath 'gads-shopping-pmax-expansion\SKILL.md'),
+    (Join-Path $gadsPioneerPath 'gads-forensic-realtime-pnl-bot\SKILL.md'),
     (Join-Path $resolvedSystem '03_WORKFLOWS_SOP'),
+    (Join-Path $resolvedSystem '03_WORKFLOWS_SOP\continuous-pioneer-skill-sync.md'),
     (Join-Path $resolvedSystem '04_KNOWLEDGE_BASE'),
+    (Join-Path $resolvedSystem '04_KNOWLEDGE_BASE\pioneer-field-log-1000-orders.md'),
     (Join-Path $resolvedSystem '05_USER_PREFERENCES'),
     (Join-Path $resolvedSystem '06_PROJECT_SPECIFIC'),
     $templateGeminiPath,
-    (Join-Path $resolvedSystem 'scripts')
+    (Join-Path $resolvedSystem 'scripts'),
+    (Join-Path $resolvedSystem 'scripts\sync-pioneer-skills.ps1')
 )
 
 foreach ($reqPath in $requiredPaths) {

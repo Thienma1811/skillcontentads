@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "name": "GLOBAL_AI_KNOWLEDGE_SYSTEM",
-  "version": "1.1.0",
-  "created_at": "2026-12-09",
+  "version": "1.2.0",
+  "created_at": "2026-12-10",
   "repository": "https://github.com/Thienma1811/skillcontentads.git",
   "target_platform": "Windows Antigravity (Windows PowerShell 5.1)",
   "scope_separation": {
@@ -22,7 +22,12 @@
           "gads-account-audit",
           "gads-guardian-script",
           "gads-14day-optimizer",
-          "gads-suite"
+          "gads-suite",
+          "gads-competitor-trademark-intel",
+          "gads-multi-account-waterfall-scale",
+          "gads-shopping-pmax-expansion",
+          "gads-forensic-realtime-pnl-bot",
+          "gads-pioneer-playbook"
         ]
       }
     },
@@ -86,7 +91,16 @@
         "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-suite/gads-guardian-script/SKILL.md",
         "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-suite/gads-14day-optimizer/SKILL.md",
         "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-suite/tools/gadskit.py",
-        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-suite/products/_template/product.json"
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-suite/products/_template/product.json",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-pioneer-playbook/README.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-pioneer-playbook/gads-competitor-trademark-intel/SKILL.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-pioneer-playbook/gads-competitor-trademark-intel/references/competitor-and-4-keyword-mines.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-pioneer-playbook/gads-multi-account-waterfall-scale/SKILL.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-pioneer-playbook/gads-multi-account-waterfall-scale/references/waterfall-tactics-and-golden-hour-ops.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-pioneer-playbook/gads-shopping-pmax-expansion/SKILL.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-pioneer-playbook/gads-shopping-pmax-expansion/references/gmc-standard-shopping-pmax-guardrails.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-pioneer-playbook/gads-forensic-realtime-pnl-bot/SKILL.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-pioneer-playbook/gads-forensic-realtime-pnl-bot/references/22-forensic-pitfalls-and-cash-pnl.md"
       ]
     },
     {
@@ -111,7 +125,8 @@
         "GLOBAL_AI_KNOWLEDGE_SYSTEM/03_WORKFLOWS_SOP/google-ads-scripts-scheduled-sync.md",
         "GLOBAL_AI_KNOWLEDGE_SYSTEM/03_WORKFLOWS_SOP/meps-v1-dag-execution.md",
         "GLOBAL_AI_KNOWLEDGE_SYSTEM/03_WORKFLOWS_SOP/timezone-currency-normalization-gmt7.md",
-        "GLOBAL_AI_KNOWLEDGE_SYSTEM/03_WORKFLOWS_SOP/zero-touch-cdp-gaql-architecture.md"
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/03_WORKFLOWS_SOP/zero-touch-cdp-gaql-architecture.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/03_WORKFLOWS_SOP/continuous-pioneer-skill-sync.md"
       ]
     },
     {
@@ -126,7 +141,8 @@
         "GLOBAL_AI_KNOWLEDGE_SYSTEM/04_KNOWLEDGE_BASE/google-ads-bidding-and-negatives.md",
         "GLOBAL_AI_KNOWLEDGE_SYSTEM/04_KNOWLEDGE_BASE/google-sheets-indirect-and-locale.md",
         "GLOBAL_AI_KNOWLEDGE_SYSTEM/04_KNOWLEDGE_BASE/shopify-custom-pixel-and-cdp.md",
-        "GLOBAL_AI_KNOWLEDGE_SYSTEM/04_KNOWLEDGE_BASE/telegram-bot-html-chunking.md"
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/04_KNOWLEDGE_BASE/telegram-bot-html-chunking.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/04_KNOWLEDGE_BASE/pioneer-field-log-1000-orders.md"
       ]
     },
     {
@@ -232,7 +248,16 @@
       "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-suite/gads-keyword-research/SKILL.md",
       "tools": [
         "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-suite/tools/gadskit.py",
-        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-suite/products/_template/product.json"
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-suite/products/_template/product.json",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-pioneer-playbook/README.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-pioneer-playbook/gads-competitor-trademark-intel/SKILL.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-pioneer-playbook/gads-competitor-trademark-intel/references/competitor-and-4-keyword-mines.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-pioneer-playbook/gads-multi-account-waterfall-scale/SKILL.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-pioneer-playbook/gads-multi-account-waterfall-scale/references/waterfall-tactics-and-golden-hour-ops.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-pioneer-playbook/gads-shopping-pmax-expansion/SKILL.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-pioneer-playbook/gads-shopping-pmax-expansion/references/gmc-standard-shopping-pmax-guardrails.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-pioneer-playbook/gads-forensic-realtime-pnl-bot/SKILL.md",
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-pioneer-playbook/gads-forensic-realtime-pnl-bot/references/22-forensic-pitfalls-and-cash-pnl.md"
       ]
     },
     {
@@ -284,6 +309,42 @@
         "gads-14day-optimizer"
       ],
       "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/06_PROJECT_SPECIFIC/adamshistory-us/gads-dropship-skills-index.md"
+    },
+    {
+      "name": "gads-competitor-trademark-intel",
+      "scope": "global",
+      "packaged": true,
+      "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-pioneer-playbook/gads-competitor-trademark-intel/SKILL.md",
+      "references": [
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-pioneer-playbook/gads-competitor-trademark-intel/references/competitor-and-4-keyword-mines.md"
+      ]
+    },
+    {
+      "name": "gads-multi-account-waterfall-scale",
+      "scope": "global",
+      "packaged": true,
+      "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-pioneer-playbook/gads-multi-account-waterfall-scale/SKILL.md",
+      "references": [
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-pioneer-playbook/gads-multi-account-waterfall-scale/references/waterfall-tactics-and-golden-hour-ops.md"
+      ]
+    },
+    {
+      "name": "gads-shopping-pmax-expansion",
+      "scope": "global",
+      "packaged": true,
+      "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-pioneer-playbook/gads-shopping-pmax-expansion/SKILL.md",
+      "references": [
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-pioneer-playbook/gads-shopping-pmax-expansion/references/gmc-standard-shopping-pmax-guardrails.md"
+      ]
+    },
+    {
+      "name": "gads-forensic-realtime-pnl-bot",
+      "scope": "global",
+      "packaged": true,
+      "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-pioneer-playbook/gads-forensic-realtime-pnl-bot/SKILL.md",
+      "references": [
+        "GLOBAL_AI_KNOWLEDGE_SYSTEM/02_GLOBAL_SKILLS/gads-pioneer-playbook/gads-forensic-realtime-pnl-bot/references/22-forensic-pitfalls-and-cash-pnl.md"
+      ]
     }
   ],
   "sop": [
@@ -292,7 +353,8 @@
     "GLOBAL_AI_KNOWLEDGE_SYSTEM/03_WORKFLOWS_SOP/google-ads-scripts-scheduled-sync.md",
     "GLOBAL_AI_KNOWLEDGE_SYSTEM/03_WORKFLOWS_SOP/meps-v1-dag-execution.md",
     "GLOBAL_AI_KNOWLEDGE_SYSTEM/03_WORKFLOWS_SOP/timezone-currency-normalization-gmt7.md",
-    "GLOBAL_AI_KNOWLEDGE_SYSTEM/03_WORKFLOWS_SOP/zero-touch-cdp-gaql-architecture.md"
+    "GLOBAL_AI_KNOWLEDGE_SYSTEM/03_WORKFLOWS_SOP/zero-touch-cdp-gaql-architecture.md",
+    "GLOBAL_AI_KNOWLEDGE_SYSTEM/03_WORKFLOWS_SOP/continuous-pioneer-skill-sync.md"
   ],
   "knowledge_base": {
     "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/04_KNOWLEDGE_BASE",
@@ -303,7 +365,8 @@
       "GLOBAL_AI_KNOWLEDGE_SYSTEM/04_KNOWLEDGE_BASE/google-ads-bidding-and-negatives.md",
       "GLOBAL_AI_KNOWLEDGE_SYSTEM/04_KNOWLEDGE_BASE/google-sheets-indirect-and-locale.md",
       "GLOBAL_AI_KNOWLEDGE_SYSTEM/04_KNOWLEDGE_BASE/shopify-custom-pixel-and-cdp.md",
-      "GLOBAL_AI_KNOWLEDGE_SYSTEM/04_KNOWLEDGE_BASE/telegram-bot-html-chunking.md"
+      "GLOBAL_AI_KNOWLEDGE_SYSTEM/04_KNOWLEDGE_BASE/telegram-bot-html-chunking.md",
+      "GLOBAL_AI_KNOWLEDGE_SYSTEM/04_KNOWLEDGE_BASE/pioneer-field-log-1000-orders.md"
     ]
   },
   "scripts": [
@@ -342,6 +405,14 @@
       "powershell_min_version": "5.1",
       "supports_dry_run": true,
       "description": "Scans repository for API keys, Telegram bot tokens, private key headers, auth parameters, and real Google Sheet IDs."
+    },
+    {
+      "name": "sync-pioneer-skills.ps1",
+      "path": "GLOBAL_AI_KNOWLEDGE_SYSTEM/scripts/sync-pioneer-skills.ps1",
+      "powershell_min_version": "5.1",
+      "supports_dry_run": true,
+      "dry_run_by_default": true,
+      "description": "Validates frontmatter & secrets, syncs gads-pioneer-playbook skills to Antigravity Global Skills, and optionally commits & pushes updates to GitHub."
     }
   ],
   "documentation": [
