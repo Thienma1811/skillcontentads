@@ -24,7 +24,13 @@ Export: *Chiến dịch → Thông tin chi tiết & báo cáo → Cụm từ tì
 | 2 Máy học | 15–30 conv, thẻ ổn định | Maximize Conversions, **không đặt target 48h** | Không đổi gì khác trong 3–5 ngày. CPC thường tự giảm khi Quality Score lên. |
 | 3 Scale | ≥30 conv và CPA ≤ target×1.15 | tCPA = CPA thực tế 7 ngày ±10–15% (hoặc tROAS nếu AOV lệch nhiều giữa gói) | Ngân sách +`scale_step_pct`% (20%) mỗi 48h khi CPA 7 ngày < CPA hoà vốn gói thấp nhất. Dừng tăng nếu CPA tăng 2 lần liên tiếp. Mở Tier2 sang CA/UK/AU. |
 
-Trần CPA tuyệt đối = CPA hoà vốn gói 1 cuốn trong `research.md` (mục Kinh tế đơn vị). Vượt trần 3 ngày liên tiếp → giảm ngân sách 30% và xem lại search terms, không "đợi máy học".
+Trần CPA tuyệt đối = CPA hoà vốn gói 1 cuốn trong `research.md` (mục Kinh tế đơn vị). Vượt trần 3 ngày liên tiếp **(đối chiếu trên CPA tiền thật Shopify, không nhìn nhầm CPA trễ Pixel 3–6h trên UI Google Ads!)** → giảm ngân sách 30% và xem lại search terms, không "đợi máy học".
+
+## Mở rộng Sau Pha 3 (Vượt trần 100–300+ đơn/ngày)
+
+- **Khi chiến dịch cạn ngân sách đột ngột giữa giờ vàng**: Tính tiền đã tiêu theo **múi giờ gốc của tài khoản** (`PST/HKT/AST`), nâng dứt khoát 1 lần lên **"Điểm Ngọt"** đủ room cho các giờ cao điểm còn lại rồi khóa tay chờ 15–30 phút mở van; các chỉnh sửa cấu trúc định kỳ chỉ làm vào khung đêm Mỹ `12:00–16:00 GMT+7` (xem `/gads-multi-account-waterfall-scale`).
+- **Khi chạy từ 2–3 tài khoản trở lên chung domain**: Phân vai theo mô hình **Tam giác Waterfall** (1 Chủ công `tCPA` giờ vàng + 1 Lưới đáy trần CPC rẻ + 1 Đánh ngách mở rộng không trùng từ khóa) theo `/gads-multi-account-waterfall-scale`.
+- **Khi mở rộng sang Google Shopping & PMax**: Dựng GMC sạch → chạy **`Standard Shopping` trước** để chiếm hợp pháp 2 mặt tiền cùng lúc với CPC rẻ bằng 1/2 Search → đủ `30–50` đơn mới lên **`PMax` có 4 hàng rào khóa cứng** chống ăn cắp đơn Search theo `/gads-shopping-pmax-expansion`.
 
 ## Dấu hiệu cần dừng & audit thay vì tối ưu
 

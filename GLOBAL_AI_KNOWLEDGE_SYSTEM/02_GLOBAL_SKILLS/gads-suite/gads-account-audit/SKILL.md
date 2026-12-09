@@ -15,6 +15,7 @@ Không có API trong phiên này → kiểm toán dựa trên **ảnh chụp mà
 - Shopify (Checkout Extensibility): trang cảm ơn chạy trong sandbox, code trong `theme.liquid` **không chạy**. Purchase phải bắn từ **Settings → Customer events → Custom pixel** (`analytics.subscribe('checkout_completed', …)`) hoặc từ app Google & YouTube đã liên kết đúng tài khoản. Mẫu pixel: `shopify_purchase_pixel_<CID>.js` — **chỉ bắn 1 nhãn** `send_to`; nếu cả app Google & YouTube và custom pixel cùng bắn → 1 đơn đếm 2 lần; chỉ giữ 1 nguồn hoặc để 1 cái là Secondary.
 - Nhãn trong pixel phải khớp nhãn hành động Purchase hiện tại trên tài khoản (ảnh *Tag setup → Use Google tag manager / Install tag yourself*).
 - Bật *Chuyển đổi nâng cao (Enhanced conversions)* và gửi `transaction_id` để khử trùng.
+- **Cảnh báo Bẫy Ảo Giác CPA Cao Trong Ngày (`3–6h Pixel Lag`)**: Google Ads trừ tiền click gần tức thời (15–30 phút) nhưng cột `Conversions` đi trễ **3–6 tiếng** và hụt vĩnh viễn **~18–20%** do iOS Safari ITP / AdBlock / ví nhanh (ví dụ UI báo `4 conv · CPA $37.83` trong khi Shopify đã thu tiền `12 đơn thật · CPA $12.61`!). Luôn đối soát đơn thật theo `ad_id / keyword` trên Shopify trước khi phán thẻ hỏng hay tắt nhầm nhóm đang lãi (xem `/gads-forensic-realtime-pnl-bot`).
 
 ### 2. Từ phủ định chặn nhầm
 - Export danh sách phủ định (*Từ khoá → Từ khoá phủ định → tải xuống*) hoặc user dán vào file `.txt` (`"phrase"` / `[exact]`), rồi:

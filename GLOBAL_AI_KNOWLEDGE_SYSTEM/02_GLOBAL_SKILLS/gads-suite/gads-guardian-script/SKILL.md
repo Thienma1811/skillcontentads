@@ -12,8 +12,10 @@ Công cụ: `python -I tools/gadskit.py guardian products/<slug>` → `out/guard
 | Khối | Hành vi | Giới hạn |
 |---|---|---|
 | A. Conversion health | Đếm click/conversion N ngày; log `[!]` + email nếu ≥ `tag_alert_clicks` click mà 0 conv | Chỉ cảnh báo, không sửa |
-| B. Search-term shield | Phủ định **[exact]** từng cụm chứa toxic token (so **nguyên từ** — `lds` không dính `worlds`) hoặc tiêu ≥ `waste_cost` mà 0 conv, trừ `protected_phrases`. Bỏ qua cụm đã có trong phủ định camp, cụm >10 từ | Chỉ camp Search đang bật |
+| B. Search-term shield | Phủ định **[exact]** từng cụm chứa toxic token (so **nguyên từ** — `lds` không dính `worlds`) hoặc tiêu ≥ `waste_cost` mà 0 conv (chỉ xét cửa sổ đã qua độ trễ Pixel ≥ 24h hoặc đã đối chiếu 0 đơn thật trên Shopify), trừ `protected_phrases`. Bỏ qua cụm đã có trong phủ định camp, cụm >10 từ | Chỉ camp Search đang bật |
 | C. Bid guard | Chỉnh CPC từ khoá theo Abs. Top IS (±10%/−8%, trong [min,max]) | **Chỉ camp Manual CPC.** Maximize Clicks / Conversions / tCPA bỏ qua bid từ khoá — script tự lọc, không chạm |
+
+> **Mở rộng Đồng bộ Chi phí & Độ phủ Realtime GMT+7**: Ngoài script Guardian 1h/lần, cài song song **5 bản Google Ads Script GAQL lệch nhau 12 phút/lần** đẩy `segments.hour` về Google Sheet để quy đổi chi phí mọi múi giờ về chuẩn `GMT+7 · USD` (xem chi tiết tại `/gads-forensic-realtime-pnl-bot`).
 
 `DRY_RUN=true` mặc định: chỉ log, không thay đổi gì.
 

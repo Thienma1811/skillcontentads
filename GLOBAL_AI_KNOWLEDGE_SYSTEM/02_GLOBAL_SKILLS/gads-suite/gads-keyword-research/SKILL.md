@@ -25,8 +25,8 @@ Hồ sơ sản phẩm: `products/<slug>/product.json` (mẫu trống: `products/
 |---|---|---|---|
 | tier1 | brand + product term, hoặc exclusive_term | Exact; +Phrase nếu vol (cả bucket) ≥ `phrase_min_volume.tier1`, trừ khi phrase ngắn hơn cùng camp đã bao | Khách đã biết tên sản phẩm — Top 1 |
 | tier2 | niche + format term (chart, book, wall chart…) | Exact; +Phrase nếu vol ≥ `phrase_min_volume.tier2` | Ngách, CPC rẻ hơn, CVR thấp hơn |
-| competitor | chứa tên thương hiệu đối thủ | — | Không tự đưa vào camp (chính sách + CVR thấp) |
-| negative | chứa toxic token (free, pdf, tên người trùng…) | — | Đã nằm trong lá chắn phủ định |
+| competitor | chứa tên thương hiệu đối thủ / kênh Creator viral | **Chỉ chạy `[Exact]` ở Ad Group tách riêng** | Không trộn vào nhóm lõi; nếu bán đúng cùng mặt hàng gốc (`100% Product Match`), tách nhóm riêng theo skill `gads-competitor-trademark-intel` (`0%` trademark/DKI trong RSA, thực chứng `CVR 25%+`) |
+| negative | chứa toxic token thực sự rác (`free`, `pdf`, `download`, `used`, `unbound`…) | Phrase cho rác tuyệt đối; `[Exact]` cho từ rộng chứa gốc sản phẩm | Lá chắn phủ định sạch (cấm phủ định mù `"amazon"` hoặc tên kênh Creator làm viral sản phẩm) |
 | review | không khớp luật nào | — | Người quyết định |
 
 Điểm 0–100 = tầng + log(volume) + có từ mua (buy/hardcover/review…) + đang tăng trưởng. Dùng để sắp thứ tự, không phải để cắt.
@@ -35,9 +35,9 @@ Hồ sơ sản phẩm: `products/<slug>/product.json` (mẫu trống: `products/
 
 - Không bịa volume/CPC. Thiếu file → yêu cầu user export, hoặc ghi rõ "chưa có dữ liệu".
 - Không cho từ phủ định dạng **phrase** trùng với một phần tên sản phẩm (ví dụ `"map of history"` chặn `adams map of history`). Từ chung chung muốn chặn → dùng **[exact]**.
-- Không chặn `review`/`reviews`: khách tìm "<sản phẩm> review" là khách sắp mua.
-- Không nhồi từ khoá tên đối thủ vào camp.
+- Không chặn `review`/`reviews` hay phủ định mù `"amazon"` (cụm `[<tên sản phẩm> amazon]` thực chiến đạt `CVR 37.5%`, CPA siêu rẻ!).
+- Không trộn lộn xộn từ khoá tên đối thủ vào chung nhóm lõi hoặc chèn tên đối thủ / `{KeyWord:...}` vào tiêu đề RSA — bắt buộc tách riêng Ad Group `[Exact Match]` sạch bản quyền USPTO theo `/gads-competitor-trademark-intel`.
 
 ## Bàn giao
 
-Tóm tắt cho user: số từ mỗi tầng, tổng nhu cầu đã khử trùng, 3–5 từ Tier 1 quan trọng nhất kèm bid top-of-page, CPA hoà vốn theo gói, và các từ cần user quyết định. Bước tiếp: `/gads-campaign-builder`.
+Tóm tắt cho user: số từ mỗi tầng, tổng nhu cầu đã khử trùng, 3–5 từ Tier 1 quan trọng nhất kèm bid top-of-page, CPA hoà vốn theo gói, danh sách 4 mỏ từ khóa mở rộng (nếu có đối thủ viral), và các từ cần user quyết định. Bước tiếp: `/gads-campaign-builder` & `/gads-competitor-trademark-intel`.

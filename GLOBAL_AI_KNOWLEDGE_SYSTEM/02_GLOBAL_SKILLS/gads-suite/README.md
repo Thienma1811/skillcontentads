@@ -19,3 +19,11 @@ Bộ 5 Skills chuyên sâu cho Google Search Ads (Dropship / E-commerce) kèm c�
 Khi chạy `install-antigravity-global.ps1 -Apply`:
 - 5 thư mục skill `gads-*` được cài trực tiếp vào `~\.gemini\config\skills\gads-*\` để Antigravity tự động nhận diện trong mọi phiên chat.
 - Thư mục `tools/` và `products/_template/` được sao chép vào `~\.gemini\config\skills\gads-suite\` để dùng làm nguồn gốc khi khởi tạo dự án mới.
+
+## Phối Hợp Thống Nhất Với Bộ 4 Skills Tiên Phong Nâng Cao (`../gads-pioneer-playbook/`)
+
+Bộ 5 Skills `gads-suite` (từ Ngày 0 → Ngày 14 trên 1 tài khoản) đã được đồng bộ 100% tư duy với **Bộ 4 Skills Tiên Phong 1,000+ Đơn (`gads-pioneer-playbook`)**:
+1. `gads-competitor-trademark-intel` — Khám đối thủ 3 lớp, đấu thầu hợp pháp `[Exact]` thương hiệu viral đối thủ 0% gậy USPTO & săn 4 mỏ từ khóa bỏ sót.
+2. `gads-multi-account-waterfall-scale` — Điều phối Tam giác 3 Tài khoản Waterfall, tách Ad Group `Exact Cross-Negatives`, Sitelinks vs RSA2 & xử lý cạn ngân sách giờ vàng.
+3. `gads-shopping-pmax-expansion` — Mở rộng GMC sạch → `Standard Shopping` 2 mặt tiền → `PMax` khóa 4 hàng rào thép không ăn cắp đơn Search.
+4. `gads-forensic-realtime-pnl-bot` — Đối soát Lãi ròng tiền thật `GMT+7`, chống ảo giác CPA trễ Pixel 3–6h trên Google Ads UI & 22 bẫy số liệu pháp y.
